@@ -1,0 +1,19 @@
+{
+  "average_congestion": 2.46,
+  "average_speed": 43.12,
+  "total_records": 432,
+  "most_congested_roads": [
+    {
+      "road": "Thika Road",
+      "congestion": 2.46
+    },
+    {
+      "road": "Mombasa Road",
+      "congestion": 2.46
+    },
+    {
+      "road": "Waiyaki Way",
+      "congestion": 2.46
+    }
+  ]
+}

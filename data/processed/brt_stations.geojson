@@ -1,0 +1,175 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kenyatta University",
+        "corridor": "Thika Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.897,
+          -1.228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ruiru",
+        "corridor": "Thika Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.877,
+          -1.238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Githurai",
+        "corridor": "Thika Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.857,
+          -1.248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Muthaiga",
+        "corridor": "Thika Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.837,
+          -1.258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CBD Terminal",
+        "corridor": "Thika Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817,
+          -1.268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "JKIA",
+        "corridor": "Mombasa Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.887,
+          -1.342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Embakasi",
+        "corridor": "Mombasa Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.867,
+          -1.338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Cabanas",
+        "corridor": "Mombasa Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.847,
+          -1.332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nyayo Stadium",
+        "corridor": "Mombasa Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.827,
+          -1.325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CBD Terminal",
+        "corridor": "Mombasa Road",
+        "type": "brt_station",
+        "color": "#0000ff",
+        "size": 6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817,
+          -1.318
+        ]
+      }
+    }
+  ]
+}

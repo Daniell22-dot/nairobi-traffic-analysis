@@ -1,0 +1,289 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Thika Road",
+        "type": "Highway",
+        "length_km": 20,
+        "avg_congestion": 2.46,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.817,
+            -1.268
+          ],
+          [
+            36.837,
+            -1.258
+          ],
+          [
+            36.857,
+            -1.248
+          ],
+          [
+            36.877,
+            -1.238
+          ],
+          [
+            36.897,
+            -1.228
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mombasa Road",
+        "type": "Highway",
+        "length_km": 15,
+        "avg_congestion": 2.46,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.817,
+            -1.318
+          ],
+          [
+            36.827,
+            -1.325
+          ],
+          [
+            36.847,
+            -1.332
+          ],
+          [
+            36.867,
+            -1.338
+          ],
+          [
+            36.887,
+            -1.342
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Waiyaki Way",
+        "type": "Highway",
+        "length_km": 12,
+        "avg_congestion": 2.46,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.787,
+            -1.268
+          ],
+          [
+            36.807,
+            -1.275
+          ],
+          [
+            36.817,
+            -1.278
+          ],
+          [
+            36.827,
+            -1.282
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jogoo Road",
+        "type": "Arterial",
+        "length_km": 8,
+        "avg_congestion": 2.46,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.847,
+            -1.275
+          ],
+          [
+            36.837,
+            -1.282
+          ],
+          [
+            36.827,
+            -1.288
+          ],
+          [
+            36.817,
+            -1.292
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Langata Road",
+        "type": "Arterial",
+        "length_km": 10,
+        "avg_congestion": 2.46,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.787,
+            -1.318
+          ],
+          [
+            36.797,
+            -1.312
+          ],
+          [
+            36.807,
+            -1.308
+          ],
+          [
+            36.817,
+            -1.305
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ngong Road",
+        "type": "Arterial",
+        "length_km": 9,
+        "avg_congestion": 2.46,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.787,
+            -1.288
+          ],
+          [
+            36.797,
+            -1.285
+          ],
+          [
+            36.807,
+            -1.282
+          ],
+          [
+            36.817,
+            -1.278
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Uhuru Highway",
+        "type": "Highway",
+        "length_km": 6,
+        "avg_congestion": 2.0,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.807,
+            -1.292
+          ],
+          [
+            36.817,
+            -1.292
+          ],
+          [
+            36.827,
+            -1.292
+          ],
+          [
+            36.837,
+            -1.292
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kenyatta Avenue",
+        "type": "Arterial",
+        "length_km": 3,
+        "avg_congestion": 2.0,
+        "congestion_category": "Moderate",
+        "color": "#fee08b",
+        "width": 3.0,
+        "congestion_label": "Moderate",
+        "opacity": 0.9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.812,
+            -1.288
+          ],
+          [
+            36.817,
+            -1.288
+          ],
+          [
+            36.822,
+            -1.288
+          ]
+        ]
+      }
+    }
+  ]
+}

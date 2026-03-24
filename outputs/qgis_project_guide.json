@@ -1,0 +1,45 @@
+{
+  "project_settings": {
+    "title": "Nairobi Traffic Analysis - Daniel Manyasa",
+    "author": "Daniel Manyasa",
+    "creation_date": "2025-10-04",
+    "coordinate_system": "EPSG:4326 - WGS 84"
+  },
+  "recommended_layers": [
+    {
+      "name": "Road Network with Congestion",
+      "file": "nairobi_complete_visualization.geojson",
+      "style": "Categorized by 'category' field",
+      "description": "Main road network colored by congestion levels"
+    },
+    {
+      "name": "Priority Projects",
+      "file": "priority_projects.geojson",
+      "style": "Graduated symbols by 'priority'",
+      "description": "Recommended intervention locations"
+    },
+    {
+      "name": "Traffic Hotspots",
+      "file": "nairobi_intersections.geojson",
+      "style": "Heatmap based on 'congestion'",
+      "description": "Critical congestion points"
+    }
+  ],
+  "map_composition": {
+    "title": "Nairobi Traffic Congestion Analysis",
+    "subtitle": "Prepared by Daniel Manyasa",
+    "legend_items": [
+      "Road Congestion: Red (Very High) to Green (Low)",
+      "Priority Projects: Star (Immediate), Triangle (High), Circle (Medium)",
+      "Traffic Hotspots: Size indicates congestion severity"
+    ],
+    "scale_bar": "1:50,000",
+    "north_arrow": "True"
+  },
+  "analysis_tools": [
+    "Identify features tool for road information",
+    "Measure tool for distance calculations",
+    "Selection tools for specific area analysis",
+    "Print composer for report generation"
+  ]
+}

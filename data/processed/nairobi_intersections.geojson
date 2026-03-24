@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CBD Central",
+        "congestion": 4.2,
+        "roads": "Moi Avenue, Kenyatta Avenue, Uhuru Highway",
+        "color": "#d73027",
+        "size": 8,
+        "type": "intersection"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817,
+          -1.292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Westlands Roundabout",
+        "congestion": 3.8,
+        "roads": "Waiyaki Way, Parklands Road",
+        "color": "#fc8d59",
+        "size": 7,
+        "type": "intersection"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.807,
+          -1.268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Thika Road Junction",
+        "congestion": 4.0,
+        "roads": "Thika Road, Outer Ring Road",
+        "color": "#d73027",
+        "size": 8,
+        "type": "intersection"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.857,
+          -1.248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mombasa Road Interchange",
+        "congestion": 3.9,
+        "roads": "Mombasa Road, Enterprise Road",
+        "color": "#fc8d59",
+        "size": 7,
+        "type": "intersection"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.847,
+          -1.332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ngong Road Junction",
+        "congestion": 3.5,
+        "roads": "Ngong Road, Valley Road",
+        "color": "#fc8d59",
+        "size": 7,
+        "type": "intersection"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.797,
+          -1.285
+        ]
+      }
+    }
+  ]
+}

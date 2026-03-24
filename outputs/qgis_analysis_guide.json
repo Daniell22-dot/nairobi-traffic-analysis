@@ -1,0 +1,37 @@
+{
+  "qgis_analysis_steps": [
+    "1. Load nairobi_roads_with_traffic.geojson into QGIS",
+    "2. Style by 'congestion_category' using graduated colors",
+    "3. Use red for 'Very High', orange for 'High', yellow for 'Moderate', green for 'Low'",
+    "4. Adjust line thickness based on road type (thicker for highways)",
+    "5. Create a print layout with legend and scale",
+    "6. Analyze which road segments have the worst congestion",
+    "7. Identify potential alternative routes"
+  ],
+  "style_suggestions": {
+    "Very High": {
+      "color": "#ff0000",
+      "width": 3.0
+    },
+    "High": {
+      "color": "#ff9900",
+      "width": 2.5
+    },
+    "Moderate": {
+      "color": "#ffff00",
+      "width": 2.0
+    },
+    "Low": {
+      "color": "#00ff00",
+      "width": 1.5
+    }
+  },
+  "road_type_suggestions": {
+    "Highway": {
+      "width_multiplier": 1.5
+    },
+    "Arterial": {
+      "width_multiplier": 1.0
+    }
+  }
+}

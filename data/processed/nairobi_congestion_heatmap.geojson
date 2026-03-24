@@ -1,0 +1,365 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.21,
+        "intensity": 0.44250000000000006
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817,
+          -1.268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.26,
+        "intensity": 0.45233333333333337
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.827,
+          -1.263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.31,
+        "intensity": 0.4621666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.837,
+          -1.258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.36,
+        "intensity": 0.472
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.847,
+          -1.253
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.41,
+        "intensity": 0.48183333333333334
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.857,
+          -1.248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.46,
+        "intensity": 0.4916666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.867,
+          -1.243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.51,
+        "intensity": 0.5015000000000001
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.877,
+          -1.238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.56,
+        "intensity": 0.5113333333333334
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.887,
+          -1.233
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Thika Road",
+        "congestion": 2.61,
+        "intensity": 0.5211666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.897,
+          -1.228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.21,
+        "intensity": 0.44250000000000006
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817,
+          -1.318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.26,
+        "intensity": 0.45233333333333337
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.822,
+          -1.321
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.31,
+        "intensity": 0.4621666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.827,
+          -1.325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.36,
+        "intensity": 0.472
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.837,
+          -1.329
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.41,
+        "intensity": 0.48183333333333334
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.847,
+          -1.332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.46,
+        "intensity": 0.4916666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.857,
+          -1.335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.51,
+        "intensity": 0.5015000000000001
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.867,
+          -1.338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.56,
+        "intensity": 0.5113333333333334
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.877,
+          -1.34
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Mombasa Road",
+        "congestion": 2.61,
+        "intensity": 0.5211666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.887,
+          -1.342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Waiyaki Way",
+        "congestion": 2.21,
+        "intensity": 0.44250000000000006
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.787,
+          -1.268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Waiyaki Way",
+        "congestion": 2.26,
+        "intensity": 0.45233333333333337
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.797,
+          -1.271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Waiyaki Way",
+        "congestion": 2.31,
+        "intensity": 0.4621666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.807,
+          -1.275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Waiyaki Way",
+        "congestion": 2.36,
+        "intensity": 0.472
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817,
+          -1.278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Waiyaki Way",
+        "congestion": 2.41,
+        "intensity": 0.48183333333333334
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.822,
+          -1.28
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "road": "Waiyaki Way",
+        "congestion": 2.46,
+        "intensity": 0.4916666666666667
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.827,
+          -1.282
+        ]
+      }
+    }
+  ]
+}

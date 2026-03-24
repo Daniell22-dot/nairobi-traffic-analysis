@@ -1,0 +1,71 @@
+{
+  "short_term_actions": [
+    {
+      "action": "Traffic signal optimization",
+      "timeline": "3-6 months",
+      "cost": "Low",
+      "impact": "Medium",
+      "locations": [
+        "CBD intersections",
+        "Major highway junctions"
+      ]
+    },
+    {
+      "action": "Clearway enforcement",
+      "timeline": "Immediate",
+      "cost": "Very Low",
+      "impact": "Low-Medium",
+      "locations": [
+        "All major corridors during peak hours"
+      ]
+    },
+    {
+      "action": "Public awareness campaign",
+      "timeline": "2-4 months",
+      "cost": "Low",
+      "impact": "Medium",
+      "description": "Promote alternative routes and travel times"
+    }
+  ],
+  "medium_term_actions": [
+    {
+      "action": "Bus priority lanes",
+      "timeline": "6-12 months",
+      "cost": "Medium",
+      "impact": "High",
+      "locations": [
+        "Thika Road",
+        "Mombasa Road"
+      ]
+    },
+    {
+      "action": "Intelligent Transport System",
+      "timeline": "12-18 months",
+      "cost": "High",
+      "impact": "High",
+      "description": "Traffic monitoring and adaptive signal control"
+    }
+  ],
+  "long_term_actions": [
+    {
+      "action": "BRT System Phase 1",
+      "timeline": "24-36 months",
+      "cost": "Very High",
+      "impact": "Very High",
+      "corridor": "Thika Road"
+    },
+    {
+      "action": "Major road infrastructure",
+      "timeline": "36-48 months",
+      "cost": "Very High",
+      "impact": "Very High",
+      "description": "Grade-separated intersections on critical corridors"
+    }
+  ],
+  "success_metrics": [
+    "20% reduction in average travel times on targeted corridors",
+    "15% increase in public transport mode share",
+    "30% improvement in bus speeds during peak hours",
+    "25% reduction in severe congestion incidents"
+  ]
+}

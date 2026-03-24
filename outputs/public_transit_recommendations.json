@@ -1,0 +1,109 @@
+{
+  "bus_rapid_transit": [
+    {
+      "corridor": "Thika Road",
+      "justification": "High congestion with high passenger demand",
+      "estimated_impact": "20-30% reduction in private vehicle usage",
+      "stations": [
+        {
+          "name": "Kenyatta University",
+          "coordinates": [
+            36.897,
+            -1.228
+          ]
+        },
+        {
+          "name": "Ruiru",
+          "coordinates": [
+            36.877,
+            -1.238
+          ]
+        },
+        {
+          "name": "Githurai",
+          "coordinates": [
+            36.857,
+            -1.248
+          ]
+        },
+        {
+          "name": "Muthaiga",
+          "coordinates": [
+            36.837,
+            -1.258
+          ]
+        },
+        {
+          "name": "CBD Terminal",
+          "coordinates": [
+            36.817,
+            -1.268
+          ]
+        }
+      ]
+    },
+    {
+      "corridor": "Mombasa Road",
+      "justification": "Critical airport and industrial zone connection",
+      "estimated_impact": "15-25% congestion reduction",
+      "stations": [
+        {
+          "name": "JKIA",
+          "coordinates": [
+            36.887,
+            -1.342
+          ]
+        },
+        {
+          "name": "Embakasi",
+          "coordinates": [
+            36.867,
+            -1.338
+          ]
+        },
+        {
+          "name": "Cabanas",
+          "coordinates": [
+            36.847,
+            -1.332
+          ]
+        },
+        {
+          "name": "Nyayo Stadium",
+          "coordinates": [
+            36.827,
+            -1.325
+          ]
+        },
+        {
+          "name": "CBD Terminal",
+          "coordinates": [
+            36.817,
+            -1.318
+          ]
+        }
+      ]
+    }
+  ],
+  "traffic_management": [
+    {
+      "measure": "Peak-hour bus lanes",
+      "locations": [
+        "Thika Road",
+        "Mombasa Road",
+        "Waiyaki Way"
+      ],
+      "implementation": "7-10am, 4-7pm dedicated lanes",
+      "expected_benefit": "Improved bus reliability and speed"
+    },
+    {
+      "measure": "Transit signal priority",
+      "locations": [
+        "Major intersections along BRT corridors"
+      ],
+      "implementation": "GPS-based signal extension for buses",
+      "expected_benefit": "Reduced bus travel times by 15-20%"
+    }
+  ],
+  "first_priority": "Thika Road BRT due to highest congestion and passenger volumes"
+}

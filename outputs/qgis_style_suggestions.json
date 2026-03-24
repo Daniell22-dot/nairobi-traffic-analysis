@@ -1,0 +1,30 @@
+{
+  "point_style": {
+    "Highway": {
+      "color": "#ff0000",
+      "size": 6
+    },
+    "Arterial": {
+      "color": "#ff9900",
+      "size": 4
+    }
+  },
+  "congestion_style": {
+    "1": {
+      "color": "#00ff00",
+      "label": "Low"
+    },
+    "2": {
+      "color": "#ffff00",
+      "label": "Moderate"
+    },
+    "3": {
+      "color": "#ff9900",
+      "label": "High"
+    },
+    "4": {
+      "color": "#ff0000",
+      "label": "Very High"
+    }
+  }
+}

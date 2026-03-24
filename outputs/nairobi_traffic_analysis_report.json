@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "total_roads": 6,
+    "total_traffic_records": 432,
+    "analysis_period": "3 days, 24 hours per day"
+  },
+  "congestion_analysis": {
+    "by_road_type": {
+      "Highway": 2.46,
+      "Arterial": 2.46
+    },
+    "peak_hours": {
+      "0": 2.0,
+      "1": 2.0,
+      "2": 2.0,
+      "3": 2.0,
+      "4": 2.0,
+      "5": 2.0,
+      "6": 2.0,
+      "7": 4.0,
+      "8": 4.0,
+      "9": 3.0,
+      "10": 2.0,
+      "11": 2.0,
+      "12": 2.0,
+      "13": 2.0,
+      "14": 2.0,
+      "15": 2.0,
+      "16": 3.0,
+      "17": 4.0,
+      "18": 4.0,
+      "19": 3.0,
+      "20": 2.0,
+      "21": 2.0,
+      "22": 2.0,
+      "23": 2.0
+    }
+  },
+  "recommendations": [
+    "Consider traffic signal optimization at peak hours",
+    "Develop alternative routes for through traffic"
+  ]
+}

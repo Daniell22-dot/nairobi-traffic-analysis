@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Thika Road BRT",
+        "type": "BRT Implementation",
+        "priority": "High",
+        "budget": "KES 1.2B",
+        "timeline": "24 months",
+        "description": "Bus Rapid Transit system implementation",
+        "color": "#ff6600",
+        "size": 8,
+        "symbol": "triangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.847,
+          -1.253
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CBD Signal Optimization",
+        "type": "Traffic Management",
+        "priority": "Immediate",
+        "budget": "KES 50M",
+        "timeline": "6 months",
+        "description": "Intelligent traffic signal system",
+        "color": "#ff0000",
+        "size": 10,
+        "symbol": "star"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.817,
+          -1.292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mombasa Road Bus Lanes",
+        "type": "Transit Priority",
+        "priority": "High",
+        "budget": "KES 300M",
+        "timeline": "12 months",
+        "description": "Dedicated bus lanes implementation",
+        "color": "#ff6600",
+        "size": 8,
+        "symbol": "triangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.847,
+          -1.332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Western Bypass",
+        "type": "Infrastructure",
+        "priority": "Medium",
+        "budget": "KES 2.5B",
+        "timeline": "36 months",
+        "description": "New bypass road construction",
+        "color": "#ffcc00",
+        "size": 6,
+        "symbol": "circle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.787,
+          -1.275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Traffic Control Center",
+        "type": "Technology",
+        "priority": "High",
+        "budget": "KES 200M",
+        "timeline": "18 months",
+        "description": "Integrated traffic management center",
+        "color": "#ff6600",
+        "size": 8,
+        "symbol": "triangle"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.827,
+          -1.285
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "key_performance_indicators": [
+    {
+      "kpi": "Average Travel Time Index",
+      "description": "Ratio of peak hour travel time to free-flow travel time",
+      "target": "Reduce from 2.5 to 1.8 within 24 months",
+      "measurement": "GPS-based travel time surveys"
+    },
+    {
+      "kpi": "Public Transport Speed",
+      "description": "Average bus speed during peak hours",
+      "target": "Increase from 12 km/h to 18 km/h",
+      "measurement": "Automatic vehicle location data"
+    },
+    {
+      "kpi": "Congestion Hotspot Resolution",
+      "description": "Number of critical hotspots addressed",
+      "target": "Resolve 80% of identified hotspots within 36 months",
+      "measurement": "Before-after congestion analysis"
+    },
+    {
+      "kpi": "Mode Share",
+      "description": "Percentage of trips using public transport",
+      "target": "Increase from 40% to 50%",
+      "measurement": "Household travel surveys"
+    }
+  ],
+  "monitoring_timeline": {
+    "baseline": "Month 0 - Establish current conditions",
+    "short_term": "Months 1-6 - Monthly progress reviews",
+    "medium_term": "Months 7-18 - Quarterly comprehensive assessments",
+    "long_term": "Months 19-36 - Biannual strategic reviews"
+  },
+  "data_collection_methods": [
+    "Automatic traffic counters at key locations",
+    "GPS tracking of public transport vehicles",
+    "Satellite and aerial imagery analysis",
+    "Mobile phone data for origin-destination patterns",
+    "Manual traffic counts and travel time surveys"
+  ],
+  "reporting_requirements": [
+    "Monthly operational reports to implementation committee",
+    "Quarterly progress reports to stakeholders",
+    "Annual comprehensive reports to funding agencies",
+    "Public-facing dashboard with key metrics"
+  ]
+}

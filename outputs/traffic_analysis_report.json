@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total_roads_analyzed": 8,
+    "highways_count": 4,
+    "arterial_roads_count": 4
+  },
+  "congestion_distribution": {
+    "Very High": 0,
+    "High": 0,
+    "Moderate": 8,
+    "Low": 0
+  },
+  "average_congestion": {
+    "highways": 2.34,
+    "arterial_roads": 2.34,
+    "overall": 2.34
+  },
+  "problem_areas": [],
+  "recommendations": [
+    "Optimize traffic signal timing at peak hours",
+    "Enhance public transport on congested corridors"
+  ]
+}

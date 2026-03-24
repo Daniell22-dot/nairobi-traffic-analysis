@@ -1,0 +1,139 @@
+{
+  "routes": [
+    {
+      "congested_road": "Thika Road",
+      "congestion_level": 4.2,
+      "alternative_1": {
+        "name": "Eastern Bypass via Ruiru",
+        "description": "Use Eastern Bypass to avoid Thika Road CBD approach",
+        "estimated_saving": "15-20 minutes during peak",
+        "coordinates": [
+          [
+            36.897,
+            -1.228
+          ],
+          [
+            36.917,
+            -1.238
+          ],
+          [
+            36.927,
+            -1.258
+          ],
+          [
+            36.917,
+            -1.278
+          ],
+          [
+            36.897,
+            -1.288
+          ]
+        ]
+      },
+      "alternative_2": {
+        "name": "Juja Road via Kahawa",
+        "description": "Alternative northern approach through residential areas",
+        "estimated_saving": "10-15 minutes",
+        "coordinates": [
+          [
+            36.887,
+            -1.218
+          ],
+          [
+            36.877,
+            -1.228
+          ],
+          [
+            36.867,
+            -1.238
+          ],
+          [
+            36.857,
+            -1.248
+          ],
+          [
+            36.847,
+            -1.258
+          ]
+        ]
+      }
+    },
+    {
+      "congested_road": "Mombasa Road",
+      "congestion_level": 3.9,
+      "alternative_1": {
+        "name": "Langata Road via Karen",
+        "description": "Western alternative for south-bound traffic",
+        "estimated_saving": "10-20 minutes",
+        "coordinates": [
+          [
+            36.787,
+            -1.318
+          ],
+          [
+            36.797,
+            -1.308
+          ],
+          [
+            36.807,
+            -1.298
+          ],
+          [
+            36.817,
+            -1.288
+          ]
+        ]
+      },
+      "alternative_2": {
+        "name": "Airport North Road",
+        "description": "Bypass for airport-bound traffic",
+        "estimated_saving": "5-10 minutes",
+        "coordinates": [
+          [
+            36.847,
+            -1.332
+          ],
+          [
+            36.857,
+            -1.327
+          ],
+          [
+            36.867,
+            -1.322
+          ],
+          [
+            36.877,
+            -1.317
+          ]
+        ]
+      }
+    },
+    {
+      "congested_road": "Waiyaki Way",
+      "congestion_level": 3.8,
+      "alternative_1": {
+        "name": "Lower Kabete Road",
+        "description": "Northern bypass through residential areas",
+        "estimated_saving": "8-12 minutes",
+        "coordinates": [
+          [
+            36.767,
+            -1.258
+          ],
+          [
+            36.777,
+            -1.263
+          ],
+          [
+            36.787,
+            -1.268
+          ],
+          [
+            36.797,
+            -1.273
+          ]
+        ]
+      }
+    }
+  ]
+}
