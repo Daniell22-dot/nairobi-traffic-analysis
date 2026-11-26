@@ -1,10 +1,10 @@
 # Nairobi Traffic Analysis
 
-A reproducible, open-data GIS project for studying observed road speeds in Nairobi. Phase 1 builds a valid data foundation and QGIS-ready layers. Phase 2 will add a web dashboard.
+A reproducible, open-data GIS project for studying observed road speeds in Nairobi. It produces QGIS-ready layers and a static web dashboard from the same validated data.
 
 ## Status
 
-Phase 1 is active. All files under `legacy/` are the original classroom exercise: their data was fabricated and their figures were hard-coded. Do not use them for analysis.
+Phase 1 (data foundation) and Phase 2 (web dashboard) are complete. All files under `legacy/` are the original classroom exercise: their data was fabricated and their figures were hard-coded. Do not use them for analysis.
 
 ## Data sources
 
@@ -29,9 +29,18 @@ python pipeline.py fetch-osm
 python pipeline.py fetch-trips
 python pipeline.py build
 python pipeline.py validate
+python pipeline.py publish-web
 ```
 
-`fetch-osm` caches XML tiles in `data/raw/osm_tiles/`; `fetch-trips` caches the three published CSVs in `data/raw/`. Re-running is safe. Generated layers go to `data/processed/` and reports to `outputs/`; both are gitignored.
+`fetch-osm` caches XML tiles in `data/raw/osm_tiles/`; `fetch-trips` caches the three published CSVs in `data/raw/`. Re-running is safe. Generated layers go to `data/processed/`, reports to `outputs/`, and the dashboard payload to `web/data/`; all are gitignored.
+
+To view the dashboard locally:
+
+```powershell
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/web/`. Serve over HTTP rather than opening the file directly, so the browser can fetch the JSON payload. See `web/README.md` for deployment details.
 
 ## Outputs
 
@@ -42,6 +51,7 @@ python pipeline.py validate
 - `data/processed/hourly/hourly_congestion_00.geojson` … `23.geojson` — per-hour road layers
 - `outputs/analysis_summary.json` — provenance, method, assumptions, results
 - `outputs/validation_report.json` — GeoJSON validity check for every output
+- `web/data/dashboard.json` — compact payload for the static dashboard
 
 All layers are GeoJSON in WGS 84 (EPSG:4326 / CRS84). QGIS: **Layer → Add Layer → Add Vector Layer**, select a `.geojson` file. No coordinate transformation is needed.
 
@@ -71,6 +81,7 @@ data/raw/                   cached source files (gitignored)
 data/processed/             generated GIS layers (gitignored)
 data/SOURCES.md             provenance register
 outputs/                    generated reports (gitignored)
+web/                        static dashboard and deployment workflow
 legacy/                     archived exercise artifacts
 ```
 

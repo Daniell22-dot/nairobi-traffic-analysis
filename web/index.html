@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nairobi Traffic Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Nairobi Traffic Dashboard</h1>
+      <p>Observed motorcycle-taxi speeds on major roads, OpenStreetMap geometry</p>
+    </div>
+    <div class="stamp">Generated <span id="generated">unknown</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel">
+      <div class="map-toolbar">
+        <label for="hour">Hour of day</label>
+        <select id="hour"><option value="">All hours</option></select>
+        <span id="hour-count" class="muted"></span>
+      </div>
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="kpi-grid">
+        <div class="kpi"><strong id="kpi-roads">-</strong><span>roads with data</span></div>
+        <div class="kpi"><strong id="kpi-trips">-</strong><span>matched trips</span></div>
+        <div class="kpi"><strong id="kpi-match">-</strong><span>match rate</span></div>
+        <div class="kpi"><strong id="kpi-index">-</strong><span>mean congestion index</span></div>
+      </div>
+
+      <section class="card">
+        <h2>Most congested corridors</h2>
+        <table id="corridors">
+          <thead><tr><th>Corridor</th><th>Speed</th><th>Index</th><th>Samples</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Data sources</h2>
+        <ul id="sources"></ul>
+        <h2>Assumptions and limits</h2>
+        <ul id="limits"></ul>
+      </section>
+      <p class="attribution">Map data &copy; OpenStreetMap contributors (ODbL). Trip data &copy; Kitetu, Mbutura, Stratford &amp; Booysen (CC BY 4.0), DOI 10.17632/nv3rkn24zv.1.</p>
+    </aside>
+  </main>
+
+  <div id="status" class="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
