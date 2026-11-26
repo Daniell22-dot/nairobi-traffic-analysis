@@ -9,6 +9,12 @@
     "No data": "#adb5bd"
   };
 
+  var planningColors = {
+    corridor: "#7048e8",
+    route: "#1098ad",
+    stop: "#f76707"
+  };
+
   var statusElement = document.getElementById("status");
 
   function showError(message) {
@@ -54,14 +60,55 @@
       "Samples: " + samples;
   }
 
-  function renderLegend() {
+  function planningFeatures(items, kind) {
+    return {
+      type: "FeatureCollection",
+      features: items.map(function (item) {
+        return {
+          type: "Feature",
+          properties: Object.assign({}, item.properties, { planning_kind: kind }),
+          geometry: item.geometry
+        };
+      })
+    };
+  }
+
+  function planningPopup(feature) {
+    var properties = feature.properties;
+    if (properties.planning_kind === "corridor") {
+      return "<strong>" + escapeHtml(properties.name) + "</strong><br>" +
+        "Priority rank: " + properties.priority_rank + "<br>" +
+        "Mean congestion index: " + properties.mean_congestion_index + "<br>" +
+        "Bus stops within 300 m: " + properties.bus_stops_within_300m + "<br>" +
+        "Samples: " + properties.sample_count.toLocaleString();
+    }
+    if (properties.planning_kind === "route") {
+      return "<strong>" + escapeHtml(properties.road_name || properties.blocked_way_id) + "</strong><br>" +
+        "Observed index: " + properties.observed_congestion_index + "<br>" +
+        "Direct time: " + properties.direct_time_min + " min<br>" +
+        "Alternative time: " + properties.alternative_time_min + " min<br>" +
+        "Measured difference: " + properties.time_saved_min + " min";
+    }
+    return "<strong>" + escapeHtml(properties.name || properties.osm_type) + "</strong><br>" +
+      "OSM " + escapeHtml(properties.osm_type) + " " + properties.osm_id;
+  }
+
+  function renderLegend(mode) {
     var legend = document.getElementById("legend");
-    Object.keys(colors).forEach(function (label) {
+    legend.textContent = "";
+    var entries = mode === "planning"
+      ? [
+          ["BRT candidate", planningColors.corridor],
+          ["Alternative route", planningColors.route],
+          ["Bus stop", planningColors.stop]
+        ]
+      : Object.keys(colors).map(function (label) { return [label, colors[label]]; });
+    entries.forEach(function (entry) {
       var item = document.createElement("span");
       var swatch = document.createElement("i");
-      swatch.style.background = colors[label];
+      swatch.style.background = entry[1];
       item.appendChild(swatch);
-      item.appendChild(document.createTextNode(label));
+      item.appendChild(document.createTextNode(entry[0]));
       legend.appendChild(item);
     });
   }
@@ -109,7 +156,25 @@
     });
   }
 
-  function render(data) {
+  function renderFramework(planning) {
+    var framework = planning.framework || {};
+    var steps = document.getElementById("framework-steps");
+    (framework.sequence || []).forEach(function (step) {
+      var item = document.createElement("li");
+      item.textContent = step.name + ": " + step.action;
+      steps.appendChild(item);
+    });
+    var indicators = document.getElementById("framework-indicators");
+    (framework.indicators || []).forEach(function (indicator) {
+      var item = document.createElement("li");
+      item.textContent = indicator.name + " (" + indicator.unit + ") - " + indicator.baseline_source;
+      indicators.appendChild(item);
+    });
+    document.getElementById("framework-note").textContent =
+      "Evidence only: no costs, schedules or predicted impacts. " + (framework.excluded || []).join("; ") + ".";
+  }
+
+  function render(data, planning) {
     var meta = data.meta;
     var bbox = meta.study_area && meta.study_area.bbox_wgs84;
     var map = L.map("map", { preferCanvas: true });
@@ -131,7 +196,7 @@
         geometry: { type: "LineString", coordinates: road.coordinates }
       };
     });
-    var layer = L.geoJSON({ type: "FeatureCollection", features: features }, {
+    var observedLayer = L.geoJSON({ type: "FeatureCollection", features: features }, {
       style: styleFor(data, ""),
       onEachFeature: function (feature, element) {
         element.bindPopup(popupContent(feature, data, ""));
@@ -148,8 +213,8 @@
     });
     select.addEventListener("change", function () {
       var hour = select.value;
-      layer.setStyle(styleFor(data, hour));
-      layer.eachLayer(function (element) {
+      observedLayer.setStyle(styleFor(data, hour));
+      observedLayer.eachLayer(function (element) {
         element.bindPopup(popupContent(element.feature, data, hour));
       });
       if (!hour) {
@@ -160,18 +225,80 @@
     });
     count.textContent = "All observed hours";
 
-    renderLegend();
+    var corridorLayer = L.geoJSON(planningFeatures(planning.corridors || [], "corridor"), {
+      style: { color: planningColors.corridor, weight: 6, opacity: 0.75 },
+      onEachFeature: function (feature, element) { element.bindPopup(planningPopup(feature)); }
+    });
+    var routeLayer = L.geoJSON(planningFeatures(planning.routes || [], "route"), {
+      style: { color: planningColors.route, weight: 4, opacity: 0.9, dashArray: "6 4" },
+      onEachFeature: function (feature, element) { element.bindPopup(planningPopup(feature)); }
+    });
+    var stopLayer = L.geoJSON(planningFeatures(planning.bus_stops || [], "stop"), {
+      pointToLayer: function (feature, latlng) {
+        return L.circleMarker(latlng, { radius: 4, color: "#fff", weight: 1, fillColor: planningColors.stop, fillOpacity: 0.9 });
+      },
+      onEachFeature: function (feature, element) { element.bindPopup(planningPopup(feature)); }
+    });
+    var planningGroup = L.layerGroup([corridorLayer, routeLayer, stopLayer]);
+
+    var planningControls = document.getElementById("planning-controls");
+    var toolbar = document.querySelector(".map-toolbar");
+    var observedCard = document.getElementById("observed-card");
+    var planningCard = document.getElementById("planning-card");
+
+    function syncPlanningLayers() {
+      planningGroup.clearLayers();
+      if (document.getElementById("layer-corridors").checked) planningGroup.addLayer(corridorLayer);
+      if (document.getElementById("layer-routes").checked) planningGroup.addLayer(routeLayer);
+      if (document.getElementById("layer-stops").checked) planningGroup.addLayer(stopLayer);
+    }
+
+    ["layer-corridors", "layer-routes", "layer-stops"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", syncPlanningLayers);
+    });
+    syncPlanningLayers();
+
+    document.querySelectorAll(".tab").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var mode = button.dataset.tab;
+        document.querySelectorAll(".tab").forEach(function (item) {
+          item.classList.toggle("active", item === button);
+        });
+        var planningMode = mode === "planning";
+        toolbar.hidden = planningMode;
+        planningControls.hidden = !planningMode;
+        observedCard.hidden = planningMode;
+        planningCard.hidden = !planningMode;
+        if (planningMode) {
+          map.removeLayer(observedLayer);
+          if (!map.hasLayer(planningGroup)) map.addLayer(planningGroup);
+        } else {
+          map.removeLayer(planningGroup);
+          if (!map.hasLayer(observedLayer)) map.addLayer(observedLayer);
+        }
+        renderLegend(mode);
+      });
+    });
+
+    renderLegend("observed");
     renderKpis(data);
     renderCorridors(data);
     renderNotes(data);
+    renderFramework(planning);
   }
 
-  fetch("data/dashboard.json")
-    .then(function (response) {
+  function fetchJson(path) {
+    return fetch(path).then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
-    })
-    .then(render)
+    });
+  }
+
+  Promise.all([
+    fetchJson("data/dashboard.json"),
+    fetchJson("data/planning.json").catch(function () { return {}; })
+  ])
+    .then(function (results) { render(results[0], results[1]); })
     .catch(function (error) {
       showError("Dashboard data could not be loaded (" + error.message + "). Run 'python pipeline.py publish-web', then serve the repository root with 'python -m http.server 8000' and open http://localhost:8000/web/.");
     });

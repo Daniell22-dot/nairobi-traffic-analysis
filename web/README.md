@@ -1,6 +1,6 @@
 # Web dashboard
 
-Phase 2 dashboard. It is a static page with no build step and no Python runtime at serve time: it reads `web/data/dashboard.json`, produced by `python pipeline.py publish-web`.
+Phase 2 and Phase 3 dashboard. It is a static page with no build step and no Python runtime at serve time: it reads `web/data/dashboard.json` and `web/data/planning.json`, produced by `python pipeline.py publish-web`.
 
 ## Run locally
 
@@ -23,5 +23,6 @@ Open `http://localhost:8000/web/`. Open the page over HTTP rather than by double
 - Matched trip counts, match rate and mean congestion index
 - Top corridors by congestion index
 - Data sources, assumptions and limitations from `outputs/analysis_summary.json`
+- A Planning tab with OSM bus stops, ranked BRT candidate corridors, measured detour options and the evidence-only implementation framework
 
-The dashboard deliberately shows no budgets, savings or unverified impact claims.
+The dashboard deliberately shows no budgets, schedules or unverified impact claims.

@@ -44,6 +44,13 @@ def _validate_geometry(geometry, index, bbox):
         positions = coordinates
         if not isinstance(positions, list) or len(positions) < 2:
             raise ValueError(f"feature {index} LineString needs at least 2 positions")
+    elif kind == "MultiLineString":
+        if not isinstance(coordinates, list) or not coordinates:
+            raise ValueError(f"feature {index} MultiLineString needs at least 1 line")
+        for line in coordinates:
+            if not isinstance(line, list) or len(line) < 2:
+                raise ValueError(f"feature {index} MultiLineString line needs at least 2 positions")
+        positions = [position for line in coordinates for position in line]
     else:
         raise ValueError(f"feature {index} has unsupported geometry type {kind!r}")
     for position in positions:

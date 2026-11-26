@@ -11,10 +11,14 @@
   <header class="topbar">
     <div>
       <h1>Nairobi Traffic Dashboard</h1>
-      <p>Observed motorcycle-taxi speeds on major roads, OpenStreetMap geometry</p>
+      <p>Open data: OSM road geometry, GPS probe speeds, OSM bus stops</p>
     </div>
     <div class="stamp">Generated <span id="generated">unknown</span></div>
   </header>
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="observed">Observed speeds</button>
+    <button type="button" class="tab" data-tab="planning">Planning</button>
+  </nav>
 
   <main class="layout">
     <section class="map-panel">
@@ -22,6 +26,11 @@
         <label for="hour">Hour of day</label>
         <select id="hour"><option value="">All hours</option></select>
         <span id="hour-count" class="muted"></span>
+      </div>
+      <div id="planning-controls" class="planning-controls" hidden>
+        <label><input type="checkbox" id="layer-corridors" checked> BRT candidates</label>
+        <label><input type="checkbox" id="layer-routes" checked> Alternative routes</label>
+        <label><input type="checkbox" id="layer-stops" checked> Bus stops</label>
       </div>
       <div id="map"></div>
       <div class="legend" id="legend"></div>
@@ -35,12 +44,20 @@
         <div class="kpi"><strong id="kpi-index">-</strong><span>mean congestion index</span></div>
       </div>
 
-      <section class="card">
+      <section class="card" id="observed-card">
         <h2>Most congested corridors</h2>
         <table id="corridors">
           <thead><tr><th>Corridor</th><th>Speed</th><th>Index</th><th>Samples</th></tr></thead>
           <tbody></tbody>
         </table>
+      </section>
+
+      <section class="card" id="planning-card" hidden>
+        <h2>Implementation framework</h2>
+        <ol id="framework-steps"></ol>
+        <h2>Indicators and baselines</h2>
+        <ul id="framework-indicators"></ul>
+        <p id="framework-note" class="muted"></p>
       </section>
 
       <section class="card">

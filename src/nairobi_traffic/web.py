@@ -70,6 +70,47 @@ def build_payload(summary_path, roads_path, hourly_directory):
     }
 
 
+def _compact_geometry(item):
+    geometry = item["geometry"]
+    if geometry["type"] == "MultiLineString":
+        coordinates = [_simplify(line) for line in geometry["coordinates"]]
+    elif geometry["type"] == "Point":
+        coordinates = _simplify([geometry["coordinates"]])[0]
+    else:
+        coordinates = _simplify(geometry["coordinates"])
+    return {"type": geometry["type"], "coordinates": coordinates}
+
+
+def _compact_features(path):
+    source = Path(path)
+    if not source.exists():
+        return []
+    features = []
+    for item in _read_geojson(source)["features"]:
+        features.append(
+            {
+                "id": item.get("id", ""),
+                "properties": item["properties"],
+                "geometry": _compact_geometry(item),
+            }
+        )
+    return features
+
+
+def build_planning_payload():
+    framework_path = OUTPUTS / "implementation_framework.json"
+    framework = {}
+    if framework_path.exists():
+        with framework_path.open(encoding="utf-8") as handle:
+            framework = json.load(handle)
+    return {
+        "bus_stops": _compact_features(DATA_PROCESSED / "osm_bus_stops.geojson"),
+        "corridors": _compact_features(DATA_PROCESSED / "brt_corridor_candidates.geojson"),
+        "routes": _compact_features(DATA_PROCESSED / "alternative_routes.geojson"),
+        "framework": framework,
+    }
+
+
 def write_payload(payload, destination):
     target = Path(destination)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -85,4 +126,8 @@ def publish_web():
         HOURLY_DIR,
     )
     target = write_payload(payload, ROOT / "web" / "data" / "dashboard.json")
+    planning_target = write_payload(
+        build_planning_payload(), ROOT / "web" / "data" / "planning.json"
+    )
+    print(f"planning data: {planning_target}")
     return target, len(payload["roads"]), sum(len(values) for values in payload["hourly"].values())

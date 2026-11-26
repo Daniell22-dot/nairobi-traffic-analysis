@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from nairobi_traffic.web import build_payload, write_payload
+from nairobi_traffic.web import _compact_geometry, build_payload, write_payload
 
 
 class WebPayloadTests(unittest.TestCase):
@@ -79,6 +79,12 @@ class WebPayloadTests(unittest.TestCase):
         target = write_payload(payload, self.root / "out" / "dashboard.json")
         self.assertTrue(target.exists())
         self.assertEqual(json.loads(target.read_text(encoding="utf-8"))["roads"][0]["id"], "way/1")
+
+    def test_point_geometry_compaction(self):
+        geometry = _compact_geometry(
+            {"geometry": {"type": "Point", "coordinates": [36.820001, -1.280001]}}
+        )
+        self.assertEqual(geometry, {"type": "Point", "coordinates": [36.82, -1.28]})
 
 
 if __name__ == "__main__":

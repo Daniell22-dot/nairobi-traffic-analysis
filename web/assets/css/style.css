@@ -23,6 +23,38 @@ body { margin: 0; }
 .topbar p { margin: 0.25rem 0 0; font-size: 0.85rem; opacity: 0.85; }
 .stamp { font-size: 0.8rem; opacity: 0.85; white-space: nowrap; }
 
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem 0;
+  background: #123c4a;
+}
+
+.tab {
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  padding: 0.55rem 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tab.active { background: #f4f6f8; color: #123c4a; font-weight: 600; }
+
+.planning-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0 1rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.planning-controls label { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.planning-controls[hidden], [hidden] { display: none !important; }
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;

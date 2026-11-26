@@ -4,7 +4,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import osm, trips, web
+from . import osm, planning, trips, web
 from .analysis import write_analysis
 from .config import (
     DATA_PROCESSED,
@@ -120,6 +120,15 @@ def command_validate(_args):
         raise SystemExit(1)
 
 
+def command_plan(_args):
+    report = planning.write_planning()
+    print(
+        f"planning: {report['bus_stops']} bus stops, "
+        f"{report['brt_candidates']} BRT candidates, "
+        f"{report['alternative_routes']} alternatives"
+    )
+
+
 def command_publish_web(_args):
     target, roads, observations = web.publish_web()
     print(f"dashboard data: {target} ({roads} roads, {observations} hourly observations)")
@@ -129,6 +138,7 @@ def command_all(args):
     command_fetch_osm(args)
     command_fetch_trips(args)
     command_build(args)
+    command_plan(args)
     command_validate(args)
     command_publish_web(args)
 
@@ -139,14 +149,16 @@ def main(argv=None):
     subparsers.add_parser("fetch-osm", help="download OSM road tiles")
     subparsers.add_parser("fetch-trips", help="download open GPS trip data")
     subparsers.add_parser("build", help="build QGIS-ready layers and reports")
+    subparsers.add_parser("plan", help="build BRT, bus-stop and detour planning layers")
     subparsers.add_parser("validate", help="validate every generated GeoJSON")
     subparsers.add_parser("publish-web", help="build compact dashboard data")
-    subparsers.add_parser("all", help="run fetch, build, validate and publish")
+    subparsers.add_parser("all", help="run fetch, build, plan, validate and publish")
     args = parser.parse_args(argv)
     commands = {
         "fetch-osm": command_fetch_osm,
         "fetch-trips": command_fetch_trips,
         "build": command_build,
+        "plan": command_plan,
         "validate": command_validate,
         "publish-web": command_publish_web,
         "all": command_all,

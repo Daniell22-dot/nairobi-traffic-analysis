@@ -4,7 +4,7 @@ A reproducible, open-data GIS project for studying observed road speeds in Nairo
 
 ## Status
 
-Phase 1 (data foundation) and Phase 2 (web dashboard) are complete. All files under `legacy/` are the original classroom exercise: their data was fabricated and their figures were hard-coded. Do not use them for analysis.
+Phase 1 (data foundation), Phase 2 (web dashboard) and Phase 3 (evidence-only planning) are complete. All files under `legacy/` are the original classroom exercise: their data was fabricated and their figures were hard-coded. Do not use them for analysis.
 
 ## Data sources
 
@@ -28,6 +28,7 @@ Individual steps:
 python pipeline.py fetch-osm
 python pipeline.py fetch-trips
 python pipeline.py build
+python pipeline.py plan
 python pipeline.py validate
 python pipeline.py publish-web
 ```
@@ -49,9 +50,14 @@ Open `http://localhost:8000/web/`. Serve over HTTP rather than opening the file 
 - `data/processed/observed_speed_cells.geojson` — 0.005° grid aggregates by hour
 - `data/processed/roads_with_observed_speed.geojson` — road segments joined to observed speeds
 - `data/processed/hourly/hourly_congestion_00.geojson` … `23.geojson` — per-hour road layers
+- `data/processed/osm_bus_stops.geojson` — real OSM bus stops, platforms and stations
+- `data/processed/brt_corridor_candidates.geojson` — named corridors ranked by observed congestion
+- `data/processed/alternative_routes.geojson` — congestion-weighted detours around observed segments
 - `outputs/analysis_summary.json` — provenance, method, assumptions, results
+- `outputs/implementation_framework.json` — evidence-only planning sequence and baseline indicators
 - `outputs/validation_report.json` — GeoJSON validity check for every output
 - `web/data/dashboard.json` — compact payload for the static dashboard
+- `web/data/planning.json` — compact payload for the planning tab
 
 All layers are GeoJSON in WGS 84 (EPSG:4326 / CRS84). QGIS: **Layer → Add Layer → Add Vector Layer**, select a `.geojson` file. No coordinate transformation is needed.
 
@@ -62,6 +68,7 @@ All layers are GeoJSON in WGS 84 (EPSG:4326 / CRS84). QGIS: **Layer → Add Laye
 3. Snap each trip origin to the nearest major road within 150 m.
 4. Compute median observed speed per road and hour; compare it with the OSM `maxspeed` tag or a documented road-class default.
 5. Write styled-ready GeoJSON layers and a JSON report with explicit assumptions and limitations.
+6. Extract OSM bus stops, rank named corridors by observed congestion and 300 m stop coverage, and compute shortest-time detours that exclude congested segments.
 
 ## Limitations
 
@@ -69,13 +76,15 @@ All layers are GeoJSON in WGS 84 (EPSG:4326 / CRS84). QGIS: **Layer → Add Laye
 - Observations cover November–December 2023 only.
 - Trips are matched by origin, not by full trajectory; corridor attribution is approximate.
 - Congestion bands and reference speeds for untagged roads are project definitions.
-- The project makes no claims about budgets, savings or policy impact without supporting evidence.
+- Bus stops are OSM point features and may omit informal stops.
+- Detours assume major roads are bidirectional and use observed speeds only where samples exist.
+- The project makes no claims about budgets, schedules, savings or policy impact without supporting evidence.
 
 ## Structure
 
 ```
 pipeline.py                 command line entry point
-src/nairobi_traffic/        config, ingest, analysis, validation
+src/nairobi_traffic/        config, ingest, analysis, planning, web, validation
 tests/                      unittest suite
 data/raw/                   cached source files (gitignored)
 data/processed/             generated GIS layers (gitignored)
